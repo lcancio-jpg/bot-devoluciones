@@ -1,0 +1,28 @@
+name: Recordatorio devoluciones
+
+on:
+  schedule:
+    # 19:00 UTC = 16:00 Argentina (todo el año, sin horario de verano)
+    - cron: "0 19 * * *"
+  workflow_dispatch: {}  # permite ejecutarlo manualmente desde la pestaña Actions para probar
+
+jobs:
+  enviar-recordatorio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código del repo
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar el bot
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+        run: python bot.py
