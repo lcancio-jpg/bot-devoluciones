@@ -1,0 +1,13 @@
+services:
+  - type: cron
+    name: recordatorio-devoluciones
+    runtime: python
+    plan: free
+    schedule: "0 19 * * *"  # 19:00 UTC = 16:00 Argentina (todo el año, sin horario de verano)
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python bot.py"
+    envVars:
+      - key: SLACK_BOT_TOKEN
+        sync: false
+      - key: SLACK_CHANNEL_ID
+        sync: false
